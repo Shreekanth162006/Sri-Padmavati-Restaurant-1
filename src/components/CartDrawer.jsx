@@ -185,7 +185,7 @@ export default function CartDrawer() {
                     key={item.id}
                     className="bg-white p-3 rounded-2xl border border-stone-100 shadow-app-card flex items-center gap-3"
                   >
-                    <img 
+                    <img loading="lazy" decoding="async" 
                       src={item.image} 
                       alt={item.name} 
                       className="w-16 h-16 rounded-xl object-cover shrink-0 border border-stone-100" 

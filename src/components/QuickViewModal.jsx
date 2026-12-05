@@ -139,7 +139,7 @@ export default function QuickViewModal() {
           </div>
         ) : (
           <div className="relative h-64 sm:h-72 w-full overflow-hidden bg-[#ffffff]">
-            <img
+            <img loading="lazy" decoding="async"
               src={quickViewItem.image}
               alt={quickViewItem.name}
               className="w-full h-full object-cover"

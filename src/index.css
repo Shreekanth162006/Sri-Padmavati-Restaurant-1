@@ -37,6 +37,8 @@
 
   h1, h2, h3, h4 {
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    /* Keep long dish titles from forcing horizontal overflow on narrow screens. */
+    overflow-wrap: break-word;
   }
 
   .font-royal, .font-optima, .font-serif-editorial {
@@ -906,7 +908,7 @@
   color: #fff;
   display: grid;
   gap: 35px;
-  grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
   padding: 65px max(30px, calc(50vw - 600px));
 }
 
@@ -950,45 +952,46 @@
   line-height: 1.5;
 }
 
-.contact-link {
-  align-items: center;
-  color: #fff;
-  display: flex;
-  font-size: 12px;
-  font-weight: 600;
-  gap: 8px;
-}
-
-.contact-link:hover {
-  color: var(--gold);
-}
-
-.contact-order {
-  border-color: #f0d9d9;
-  color: #fff;
-  white-space: nowrap;
-}
-
-.contact-order:hover {
-  background: #fff;
-  color: var(--deep);
+/* Address block stacks the social links underneath instead of beside it. */
+.contact-visit {
+  flex-direction: column;
+  gap: 0;
 }
 
 .spr-footer {
+  align-items: center;
   background: var(--deep);
   border-top: 1px solid rgba(255, 255, 255, 0.13);
   color: #c5aeae;
   display: flex;
+  flex-wrap: wrap;
   font-size: 11px;
+  gap: 12px 24px;
   justify-content: space-between;
   letter-spacing: 0.05em;
   padding: 22px max(30px, calc(50vw - 600px));
 }
 
-.spr-footer span:last-child {
+.spr-social-links {
   align-items: center;
   display: flex;
+  flex-wrap: wrap;
+  font-size: 11px;
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+
+.spr-social-links a {
+  align-items: center;
+  color: #f0d9d9;
+  display: inline-flex;
   gap: 6px;
+  transition: color 0.25s;
+}
+
+.spr-social-links a:hover,
+.spr-social-links a:focus-visible {
+  color: #ffffff;
 }
 
 /* Helper / Compatibility Utility Classes */
@@ -1062,11 +1065,7 @@
     height: 310px;
   }
   .contact-section {
-    grid-template-columns: 1.4fr 1fr 1fr;
-  }
-  .contact-link,
-  .contact-order {
-    grid-row: 2;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 }
 
@@ -1225,13 +1224,6 @@
   .contact-section > div:first-child {
     grid-column: 1 / -1;
   }
-  .contact-link,
-  .contact-order {
-    grid-row: auto;
-  }
-  .contact-order {
-    width: max-content;
-  }
   .spr-footer {
     display: block;
     line-height: 2;
@@ -1262,5 +1254,16 @@
   }
   .carousel-shell {
     cursor: grab;
+  }
+}
+
+/* Slightly larger UI on desktop only; mobile keeps the 16px base so nothing gets cropped. */
+@media (min-width: 1024px) {
+  html {
+    font-size: 17px;
+  }
+
+  .hero-copy {
+    font-size: 17px;
   }
 }

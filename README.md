@@ -7,20 +7,32 @@ A modern, responsive, light-themed royal vegetarian restaurant web application b
 
 ---
 
-## ⭐ Google Reviews
+## ⭐ Guest Reviews
 
-The `/reviews` page displays **real Google reviews only**. It loads them from the Google Places
-API (New) for Sri Padmavati Restaurant; invented testimonials are never shown.
+The `/reviews` page shows the site's built-in guest reviews from `src/data/siteReviews.js`. No API
+key or third-party service is needed. Edit that file to add, remove or update the reviews and the
+average rating and review count on the page recalculate automatically. Visitors can also use
+"Share Your Experience" to add a review from the page; those reviews are stored in the visitor's
+browser (localStorage) and can be removed there. For a shared/public review system, connect the
+form to a backend or form service.
 
-1. Copy `.env.example` to `.env`.
-2. Enable **Places API (New)** in Google Cloud Console and create an API key.
-3. Set `VITE_GOOGLE_PLACES_API_KEY=your_key` in `.env` (optionally also
-   `VITE_GOOGLE_PLACE_ID` to pin the exact listing).
-4. Restrict the key to this site's HTTP referrers before deploying.
+The navigation bar is sticky on all pages and auto-hides on scroll down / reappears on scroll up.
 
-Without a key the page shows a direct "Read Google Reviews" link to the restaurant's Google Maps
-listing instead of fabricated reviews. The navigation bar is sticky on all pages and auto-hides on
-scroll down / reappears on scroll up.
+---
+
+## 🔎 SEO
+
+The site uses `https://sripadmavatirestaurant.com` as its canonical domain. Override it by setting
+`VITE_SITE_URL` in `.env` if you deploy to a different domain.
+
+- `src/components/Seo.jsx` sets a unique title, description, canonical URL and Open Graph / Twitter
+  card for every route.
+- `index.html` contains static Open Graph fallback tags and `Restaurant` JSON-LD structured data
+  (name, address, geo coordinates, phone, opening hours and Google Maps link).
+- `public/robots.txt` and `public/sitemap.xml` list all eight public routes. Submit the sitemap to
+  Google Search Console after deployment.
+- Referenced food, ambience and temple images were converted to WebP (originals are kept as
+  backups), and below-the-fold images use `loading="lazy"` and `decoding="async"`.
 
 ---
 

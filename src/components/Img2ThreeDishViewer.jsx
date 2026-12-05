@@ -155,7 +155,7 @@ export default function Img2ThreeDishViewer({ dish, compact = false }) {
   if (failed) {
     return (
       <div className={`w-full ${compact ? 'h-64' : 'h-72 sm:h-80'} flex items-center justify-center bg-[#ffffff]`}>
-        <img src={dish?.image} alt={dish?.name} className="h-full w-full object-contain" />
+        <img loading="lazy" decoding="async" src={dish?.image} alt={dish?.name} className="h-full w-full object-contain" />
       </div>
     );
   }

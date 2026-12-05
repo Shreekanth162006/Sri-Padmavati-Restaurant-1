@@ -13,17 +13,18 @@ import {
 } from 'lucide-react';
 import { MENU_ITEMS } from '../data/menuData';
 import { useCart, WHATSAPP_PHONE } from '../context/CartContext';
+import SreyaPalaceShowcase from '../components/SreyaPalaceShowcase';
 
 const CAROUSEL_PHOTOS = [
-  { src: '/images/Menu/ghee-roast-dosa.jpg', alt: 'Crispy Ghee Dosai', menuId: 'item-124', position: 'center' },
-  { src: '/images/Menu/meal-thali.png', alt: 'Star Thali Meals', menuId: 'item-171', position: 'center' },
-  { src: '/images/Menu/podi-thatte-idli.jpg', alt: 'Podi Idly (15 Pcs)', menuId: 'item-103', position: 'center' },
-  { src: '/images/Menu/veg-dum-biryani.jpg', alt: 'Aromatic Veg Biryani', menuId: 'item-325', position: 'center' },
-  { src: '/images/Menu/degree-filter-kaapi.jpg', alt: 'South Indian Filter Coffee', menuId: 'item-529', position: 'center' },
-  { src: '/images/Menu/medu-vada.jpg', alt: 'Golden Crispy Medhu Vadai', menuId: 'item-105', position: 'center' },
-  { src: '/images/Menu/elaneer-payasam.jpg', alt: 'Fruit Salad with Ice Cream', menuId: 'item-553', position: 'center' },
-  { src: '/images/Menu/Paneer_Tikka_5.jpg', alt: 'Malai Paneer Tikka', menuId: 'item-224', position: 'center' },
-  { src: '/images/Menu/ghee-pongal.jpg', alt: 'Traditional Pongal', menuId: 'item-107', position: 'center' },
+  { src: '/images/Menu/ghee-roast-dosa.webp', alt: 'Crispy Ghee Dosai', menuId: 'item-124', position: 'center' },
+  { src: '/images/Menu/meal-thali.webp', alt: 'Star Thali Meals', menuId: 'item-171', position: 'center' },
+  { src: '/images/Menu/podi-thatte-idli.webp', alt: 'Podi Idly (15 Pcs)', menuId: 'item-103', position: 'center' },
+  { src: '/images/Menu/veg-dum-biryani.webp', alt: 'Aromatic Veg Biryani', menuId: 'item-325', position: 'center' },
+  { src: '/images/Menu/degree-filter-kaapi.webp', alt: 'South Indian Filter Coffee', menuId: 'item-529', position: 'center' },
+  { src: '/images/Menu/medu-vada.webp', alt: 'Golden Crispy Medhu Vadai', menuId: 'item-105', position: 'center' },
+  { src: '/images/Menu/elaneer-payasam.webp', alt: 'Fruit Salad with Ice Cream', menuId: 'item-553', position: 'center' },
+  { src: '/images/Menu/Paneer_Tikka_5.webp', alt: 'Malai Paneer Tikka', menuId: 'item-224', position: 'center' },
+  { src: '/images/Menu/ghee-pongal.webp', alt: 'Traditional Pongal', menuId: 'item-107', position: 'center' },
 ];
 
 const SEASONAL_SPECIALS = [
@@ -32,21 +33,21 @@ const SEASONAL_SPECIALS = [
     label: 'SEASONAL SPECIAL 01',
     description:
       'A generous pure sattvic banana leaf thali crafted for pilgrims and families to linger over together.',
-    image: '/images/Menu/meal-thali.png',
+    image: '/images/Menu/meal-thali.webp',
   },
   {
     name: 'The Morning Table',
     label: 'SEASONAL SPECIAL 02',
     description:
       'A bright breakfast spread inspired by slow Thiruvannamalai mornings—ghee podi idli, golden dosa, and freshly ground chutneys.',
-    image: '/images/Menu/podi-thatte-idli.jpg',
+    image: '/images/Menu/podi-thatte-idli.webp',
   },
   {
     name: 'Girivalam Energy Pack',
     label: 'SEASONAL SPECIAL 03',
     description:
       'Wholesome, lightly spiced vrat meals and brass-dabara degree filter kaapi to nourish your sacred walk around Arunachala.',
-    image: '/images/Menu/degree-filter-kaapi.jpg',
+    image: '/images/Menu/degree-filter-kaapi.webp',
   },
 ];
 
@@ -59,12 +60,12 @@ const HOME_MENU_TABS = [
 ];
 
 const GALLERY_MOSAIC = [
-  { src: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.jpeg', alt: 'Pure vegetarian dining hall at Sri Padmavati Restaurant, @SREYA PALACE' },
-  { src: '/images/Menu/ghee-roast-dosa.jpg', alt: 'Golden crispy ghee dosai' },
-  { src: '/images/Menu/degree-filter-kaapi.jpg', alt: 'South Indian filter coffee' },
-  { src: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.jpeg', alt: 'Clean family dining table setting at Sri Padmavati Restaurant' },
-  { src: '/images/Menu/meal-thali.png', alt: 'Traditional Star Thali vegetarian spread' },
-  { src: '/images/Temple/temple-gopuram.jpg', alt: 'Arunachaleswara Temple in Tiruvannamalai' },
+  { src: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.webp', alt: 'Pure vegetarian dining hall at Sri Padmavati Restaurant, @SREYA PALACE' },
+  { src: '/images/Menu/ghee-roast-dosa.webp', alt: 'Golden crispy ghee dosai' },
+  { src: '/images/Menu/degree-filter-kaapi.webp', alt: 'South Indian filter coffee' },
+  { src: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.webp', alt: 'Clean family dining table setting at Sri Padmavati Restaurant' },
+  { src: '/images/Menu/meal-thali.webp', alt: 'Traditional Star Thali vegetarian spread' },
+  { src: '/images/Temple/temple-gopuram.webp', alt: 'Arunachaleswara Temple in Tiruvannamalai' },
 ];
 
 function computeCardLayout(index, offset, viewportWidth, totalCards, isMobile) {
@@ -109,9 +110,23 @@ function FoodCarousel({ onSelectPhoto }) {
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
     setReducedMotion(mq.matches);
-    const onResize = () => setViewportWidth(window.innerWidth);
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+
+    // Measure the carousel itself, not the window, so cards stay centred even when
+    // the shell is narrower than the viewport on tablets/desktops.
+    const shell = shellRef.current;
+    if (!shell) return;
+
+    const measure = () => setViewportWidth(shell.clientWidth || window.innerWidth);
+    measure();
+
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', measure);
+      return () => window.removeEventListener('resize', measure);
+    }
+
+    const observer = new ResizeObserver(measure);
+    observer.observe(shell);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -204,7 +219,7 @@ function FoodCarousel({ onSelectPhoto }) {
                 zIndex: layout.zIndex,
               }}
             >
-              <img
+              <img decoding="async"
                 src={card.src}
                 alt={card.alt}
                 style={{ objectPosition: card.position }}
@@ -391,7 +406,7 @@ export default function Home() {
       {/* 2. DARK FOREST GREEN SEASONAL / GIRIVALAM SPECIALS */}
       <section className="seasonal" id="specials">
         <div className="seasonal-image">
-          <img src={currentSeasonal.image} alt={currentSeasonal.name} />
+          <img loading="lazy" decoding="async" src={currentSeasonal.image} alt={currentSeasonal.name} />
         </div>
 
         <div className="seasonal-copy">
@@ -498,7 +513,7 @@ export default function Home() {
                 data-testid={`menu-card-${dish.id}`}
               >
                 <div className="menu-image">
-                  <img src={dish.image} alt={dish.name} loading="lazy" />
+                  <img decoding="async" src={dish.image} alt={dish.name} loading="lazy" />
                 </div>
 
                 <div className="menu-card-body">
@@ -554,8 +569,8 @@ export default function Home() {
       {/* 4. OUR STORY SECTION */}
       <section className="spr-section story-section" id="story">
         <div className="story-image">
-          <img
-            src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.jpeg"
+          <img loading="lazy" decoding="async"
+            src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.webp"
             alt="Sri Padmavati Restaurant dining table at @SREYA PALACE, Tiruvannamalai"
           />
         </div>
@@ -614,11 +629,14 @@ export default function Home() {
               to="/gallery"
               className={`gallery-item gallery-${idx + 1}`}
             >
-              <img src={item.src} alt={item.alt} loading="lazy" />
+              <img decoding="async" src={item.src} alt={item.alt} loading="lazy" />
             </Link>
           ))}
         </div>
       </section>
+
+      {/* 5B. SREYA PALACE GROUND FLOOR VENUE & HOTEL STAY */}
+      <SreyaPalaceShowcase />
 
       {/* 6. RESERVATION SECTION */}
       <section className="spr-section reservation" id="reservation">

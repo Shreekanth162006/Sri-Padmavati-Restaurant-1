@@ -12,7 +12,6 @@ import {
   Filter,
   X,
   ShieldCheck,
-  UtensilsCrossed,
   PackageCheck,
   PhoneCall,
   Leaf,
@@ -22,6 +21,7 @@ import {
 import { MENU_CATEGORIES, MENU_ITEMS, RESTAURANT_POLICIES } from '../data/menuData';
 import { useCart, WHATSAPP_PHONE } from '../context/CartContext';
 import VegBadge from '../components/VegBadge';
+import { SreyaPalaceLogo } from '../components/SreyaPalaceShowcase';
 
 export default function Menu() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -153,11 +153,11 @@ export default function Menu() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3">
-              <UtensilsCrossed className="w-5 h-5 text-spr-sandal shrink-0 mt-0.5" />
+            <div className="flex items-center gap-3">
+              <SreyaPalaceLogo className="h-9 w-auto" onDark />
               <div>
-                <p className="font-bold text-spr-beige text-xs sm:text-sm">Party Hall @ Sreya Palace</p>
-                <p className="text-[11px] text-spr-beige/80">Room &amp; Party Hall Booking: +91 72000 88007</p>
+                <p className="font-bold text-spr-beige text-xs sm:text-sm">Party Hall &amp; Rooms</p>
+                <p className="text-[11px] text-spr-beige/80">Booking: +91 72000 88007</p>
               </div>
             </div>
           </div>
@@ -191,19 +191,6 @@ export default function Menu() {
 
             {/* Quick Filters */}
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 w-full md:w-auto">
-              <button
-                onClick={() => {
-                  setSelectedCategory('all');
-                  setActiveFilter('all');
-                }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${
-                  activeFilter === 'all' && selectedCategory === 'all'
-                    ? 'bg-[#650709] text-white'
-                    : 'bg-[#ffffff] text-[#6d4b4d] hover:bg-[#f7eaea]/60'
-                }`}
-              >
-                All Items
-              </button>
               <button
                 onClick={() => setActiveFilter(activeFilter === 'bestseller' ? 'all' : 'bestseller')}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all inline-flex items-center gap-1.5 ${
@@ -323,7 +310,7 @@ export default function Menu() {
               >
                 {/* Image & Badges */}
                 <div className="relative w-32 sm:w-full min-h-[150px] sm:h-56 shrink-0 overflow-hidden bg-[#ffffff]">
-                  <img
+                  <img decoding="async"
                     src={dish.image}
                     alt={dish.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

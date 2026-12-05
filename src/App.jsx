@@ -8,6 +8,7 @@ import QuickViewModal from './components/QuickViewModal';
 import TableReservationModal from './components/TableReservationModal';
 import OrderSuccessModal from './components/OrderSuccessModal';
 import FloatingWhatsApp from './components/FloatingWhatsApp';
+import Seo from './components/Seo';
 
 import Home from './pages/Home';
 import About from './pages/About';
@@ -35,6 +36,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <div className="site flex flex-col min-h-screen relative font-sans selection:bg-[#f7eaea] selection:text-[#650709]">
+      <Seo />
       <ScrollToTop />
 
       {/* Sticky navigation on every page; hides on scroll down and reappears on scroll up. */}

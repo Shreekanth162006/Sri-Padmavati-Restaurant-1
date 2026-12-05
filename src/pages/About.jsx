@@ -13,6 +13,8 @@ import {
   Compass
 } from 'lucide-react';
 import VegBadge from '../components/VegBadge';
+import SreyaPalaceShowcase, { SreyaPalaceLogo } from '../components/SreyaPalaceShowcase';
+import { GOOGLE_MAPS_URL } from '../data/location';
 
 export default function About() {
   return (
@@ -60,19 +62,32 @@ export default function About() {
           </div>
 
           <div className="relative">
-            <img
-              src="/images/Temple/temple-gopuram.jpg"
+            <img loading="lazy" decoding="async"
+              src="/images/Temple/temple-gopuram.webp"
               alt="Sri Arunachaleswara Temple Thiruvannamalai"
               className="rounded-3xl shadow-royal-lg object-cover w-full h-80 sm:h-96 border-2 border-spr-sandal/50"
             />
-            <div className="absolute -bottom-6 -left-6 bg-[#ffffff] p-4 rounded-2xl shadow-xl border border-[#650709]/15 max-w-xs">
-              <p className="font-royal text-base font-bold text-[#650709]">Ground Floor, @SREYA PALACE</p>
-              <p className="text-[11px] text-[#686a63]">21/16, 4th Street, Gandhinagar, Tiruvannamalai - 606601.</p>
-            </div>
+            <a
+              href={GOOGLE_MAPS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="absolute bottom-3 left-3 sm:-bottom-6 sm:-left-6 bg-[#ffffff] p-3.5 sm:p-4 rounded-2xl shadow-xl border border-[#650709]/15 max-w-[calc(100%-1.5rem)] sm:max-w-[270px] hover:shadow-royal transition-shadow block space-y-2"
+            >
+              <div className="flex items-center justify-between gap-3 pb-2 border-b border-[#650709]/10">
+                <SreyaPalaceLogo className="h-12 w-auto" />
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#650709] bg-[#f7eaea] px-2.5 py-1 rounded-full shrink-0">
+                  Ground Floor
+                </span>
+              </div>
+              <p className="text-[11px] text-[#686a63] leading-snug">21/16, 4th Street, Gandhinagar, Tiruvannamalai - 606601.</p>
+            </a>
           </div>
 
         </div>
       </section>
+
+      {/* Venue Showcase: Ground Floor at Sreya Palace */}
+      <SreyaPalaceShowcase containerClassName="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" />
 
       {/* Brand Identity & Sacred Symbolism Showcase */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -94,7 +109,7 @@ export default function About() {
             {/* Logo Card */}
             <div className="p-6 rounded-2xl bg-[#ffffff] border border-[#650709]/15 text-center space-y-4">
               <div className="h-16 flex items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/Logo/logo-transparent.png"
                   alt="Sri Padmavati Restaurant Logo"
                   className="h-14 w-auto object-contain"
@@ -111,7 +126,7 @@ export default function About() {
             {/* Sacred Leaf Emblem Card */}
             <div className="p-6 rounded-2xl bg-[#3d0406] text-[#f7eaea] text-center space-y-4 shadow-md">
               <div className="h-16 flex items-center justify-center">
-                <img
+                <img loading="lazy" decoding="async"
                   src="/images/Logo/logo-transparent.png"
                   alt="Sri Padmavati Restaurant White Emblem"
                   className="h-14 w-auto object-contain brightness-0 invert"
@@ -260,13 +275,13 @@ export default function About() {
             </div>
 
             <div className="grid grid-cols-2 gap-3">
-              <img
-                src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.jpeg"
+              <img loading="lazy" decoding="async"
+                src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.webp"
                 alt="Sri Padmavati Restaurant Dining Hall"
                 className="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10"
               />
-              <img
-                src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.jpeg"
+              <img loading="lazy" decoding="async"
+                src="/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.webp"
                 alt="Sri Padmavati Restaurant Dining Table Setting"
                 className="rounded-2xl h-44 sm:h-52 w-full object-cover border border-white/10"
               />

@@ -6,11 +6,11 @@ import { useCart } from '../context/CartContext';
 export function BrandLogo({ light = false }) {
   return (
     <Link to="/" className="inline-flex items-center shrink-0" data-testid="restaurant-logo-link">
-      <img
+      <img decoding="async"
         src="/images/Logo/logo-transparent.png"
         alt="Sri Padmavati Restaurant"
         className={`w-auto object-contain transition-transform hover:scale-[1.02] ${
-          light ? 'h-10 sm:h-11 brightness-0 invert' : 'h-8 sm:h-10 lg:h-11'
+          light ? 'h-11 sm:h-12 brightness-0 invert' : 'h-9 sm:h-11 lg:h-12'
         }`}
       />
     </Link>

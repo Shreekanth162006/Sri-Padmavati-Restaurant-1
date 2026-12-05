@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { WHATSAPP_PHONE } from '../context/CartContext';
 import { MAP_DIRECTIONS_URL, MAP_EMBED_URL } from '../data/location';
+import SreyaPalaceShowcase, { SreyaPalaceLogo } from '../components/SreyaPalaceShowcase';
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -57,7 +58,7 @@ export default function Contact() {
         </h1>
 
         <p className="text-xs sm:text-sm text-[#686a63] max-w-xl mx-auto">
-          We are located directly adjacent to Arunachaleswara Temple in Thiruvannamalai. Reach us by phone, WhatsApp, or visit us in person.
+          We are located on the Ground Floor at @SREYA PALACE in Gandhinagar, Tiruvannamalai — ~1.5 km from Sri Arunachaleswara Temple. Reach us by phone, WhatsApp, or visit us in person.
         </p>
       </section>
 
@@ -106,10 +107,13 @@ export default function Contact() {
             rel="noreferrer"
             className="bg-[#ffffff] p-5 rounded-3xl border border-[#650709]/10 shadow-app-card hover:shadow-royal transition-all space-y-2 block"
           >
-            <div className="w-10 h-10 rounded-2xl bg-[#f7eaea] text-[#650709] flex items-center justify-center">
-              <Compass className="w-5 h-5" />
+            <div className="flex items-center justify-between gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#f7eaea] text-[#650709] flex items-center justify-center shrink-0">
+                <Compass className="w-5 h-5" />
+              </div>
+              <SreyaPalaceLogo className="h-10 w-auto" />
             </div>
-            <h4 className="font-royal text-base font-bold text-[#151815]">Ground Floor, @SREYA PALACE</h4>
+            <h4 className="font-royal text-base font-bold text-[#151815]">Ground Floor Venue</h4>
             <p className="text-xs text-[#650709] font-semibold">21/16, 4th Street, Gandhinagar, Tiruvannamalai - 606601</p>
             <p className="text-[11px] text-[#686a63]">Get directions on Google Maps</p>
           </a>
@@ -223,7 +227,8 @@ export default function Contact() {
 
           {/* Location Details & Live Map (lg:col-span-6) */}
           <div className="lg:col-span-6 space-y-6">
-            
+            <SreyaPalaceShowcase variant="compact" />
+
             <div className="bg-spr-sand/50 rounded-3xl p-6 border border-spr-gold/40 shadow-xs space-y-3 text-xs text-stone-700">
               <h4 className="font-royal text-lg font-bold text-stone-900 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-spr-green-forest" />

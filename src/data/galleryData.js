@@ -11,7 +11,7 @@ export const GALLERY_ITEMS = [
     title: 'Sri Padmavati Restaurant Dining Hall',
     category: 'ambience',
     description: 'Air-conditioned pure vegetarian dining court at @SREYA PALACE, Gandhinagar, Tiruvannamalai.',
-    image: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.jpeg',
+    image: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.37%20AM.webp',
     tag: 'Ambience',
   },
   {
@@ -19,15 +19,24 @@ export const GALLERY_ITEMS = [
     title: 'Intimate Family Dining Tables',
     category: 'ambience',
     description: 'Clean marble flooring, cushioned seating, and glass dining tables prepared for families and yatris.',
-    image: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.jpeg',
+    image: '/images/Ambience/WhatsApp%20Image%202026-11-30%20at%2011.30.36%20AM.webp',
     tag: 'Dining Hall',
+  },
+  {
+    id: 10,
+    title: 'Sreya Palace — Ground Floor Restaurant Venue',
+    category: 'ambience',
+    description: 'Sri Padmavati Restaurant welcomes guests on the Ground Floor at @SREYA PALACE, Gandhinagar, Tiruvannamalai (sreyapalace.com).',
+    image: '/images/Ambience/sreya%20palace.png',
+    tag: 'Ground Floor · Venue',
+    isCutout: true,
   },
   {
     id: 3,
     title: 'Golden Crispy Ghee Dosai',
     category: 'food',
     description: 'Freshly cast golden roast glazed with pure cow ghee and served with three chutneys and sambar.',
-    image: '/images/Menu/ghee-roast-dosa.jpg',
+    image: '/images/Menu/ghee-roast-dosa.webp',
     tag: 'Bestseller',
   },
   {
@@ -35,7 +44,7 @@ export const GALLERY_ITEMS = [
     title: 'Star Thali Meals',
     category: 'food',
     description: 'Traditional South Indian vegetarian lunch thali with sambar, rasam, kootu, poriyal, and dessert.',
-    image: '/images/Menu/meal-thali.png',
+    image: '/images/Menu/meal-thali.webp',
     tag: 'Lunch Special',
   },
   {
@@ -43,7 +52,7 @@ export const GALLERY_ITEMS = [
     title: 'South Indian Filter Coffee',
     category: 'food',
     description: 'Freshly brewed aromatic degree filter coffee served steaming hot.',
-    image: '/images/Menu/degree-filter-kaapi.jpg',
+    image: '/images/Menu/degree-filter-kaapi.webp',
     tag: 'Hot Drinks',
   },
   {
@@ -51,7 +60,7 @@ export const GALLERY_ITEMS = [
     title: 'Arunachaleswara Temple, Thiruvannamalai',
     category: 'temple',
     description: 'Sacred temple city of Thiruvannamalai welcoming pilgrims and devotees year-round.',
-    image: '/images/Temple/temple-gopuram.jpg',
+    image: '/images/Temple/temple-gopuram.webp',
     tag: 'Sacred City',
   },
   {
@@ -59,7 +68,7 @@ export const GALLERY_ITEMS = [
     title: 'Podi Idly Tossed in Pure Ghee',
     category: 'food',
     description: 'Fifteen bite-sized soft mini idlies coated in house-roasted podi and ghee.',
-    image: '/images/Menu/podi-thatte-idli.jpg',
+    image: '/images/Menu/podi-thatte-idli.webp',
     tag: 'Breakfast',
   },
   {
@@ -67,7 +76,7 @@ export const GALLERY_ITEMS = [
     title: 'Aromatic Veg Biryani',
     category: 'food',
     description: 'Fragrant long-grain basmati rice layered with spiced vegetables and cooling raitha.',
-    image: '/images/Menu/veg-dum-biryani.jpg',
+    image: '/images/Menu/veg-dum-biryani.webp',
     tag: 'Main Course',
   },
   {
@@ -75,7 +84,7 @@ export const GALLERY_ITEMS = [
     title: 'Malai Paneer Tikka',
     category: 'food',
     description: 'Soft cottage cheese marinated in cream and cardamom, roasted in the clay tandoor.',
-    image: '/images/Menu/Paneer_Tikka_5.jpg',
+    image: '/images/Menu/Paneer_Tikka_5.webp',
     tag: 'Tandoori',
   },
 ];

@@ -4,7 +4,19 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
     <meta name="theme-color" content="#650709" />
-    <meta name="description" content="Sri Padmavati Restaurant - Pure Vegetarian Dining Experience in Thiruvannamalai. Authentic South & North Indian delicacies, Girivalam specials, and online ordering." />
+    <!-- SEO: static defaults for crawlers that don't run JS; removed on mount so Helmet can manage them per route. -->
+    <link data-static-seo rel="canonical" href="https://sripadmavatirestaurant.com/" />
+    <meta data-static-seo name="description" content="Sri Padmavati Restaurant in Tiruvannamalai — 100% pure vegetarian South & North Indian dining, Girivalam specials, and easy online ordering." />
+    <meta data-static-seo property="og:type" content="restaurant" />
+    <meta data-static-seo property="og:site_name" content="Sri Padmavati Restaurant" />
+    <meta data-static-seo property="og:title" content="Sri Padmavati Restaurant | Tradition on Every Plate" />
+    <meta data-static-seo property="og:description" content="Sri Padmavati Restaurant in Tiruvannamalai — 100% pure vegetarian South & North Indian dining, Girivalam specials, and easy online ordering." />
+    <meta data-static-seo property="og:url" content="https://sripadmavatirestaurant.com/" />
+    <meta data-static-seo property="og:image" content="https://sripadmavatirestaurant.com/images/Logo/logo-transparent.png" />
+    <meta data-static-seo name="twitter:card" content="summary_large_image" />
+    <meta data-static-seo name="twitter:title" content="Sri Padmavati Restaurant | Tradition on Every Plate" />
+    <meta data-static-seo name="twitter:description" content="Sri Padmavati Restaurant in Tiruvannamalai — 100% pure vegetarian South & North Indian dining, Girivalam specials, and easy online ordering." />
+    <meta data-static-seo name="twitter:image" content="https://sripadmavatirestaurant.com/images/Logo/logo-transparent.png" />
 
     <!-- App & Mobile Capability -->
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -19,8 +31,67 @@
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 
     <!-- Official Brand Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
+    <link rel="shortcut icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
+
+    <!-- Local SEO structured data for Google and other search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Sri Padmavati Restaurant",
+        "url": "https://sripadmavatirestaurant.com/",
+        "telephone": "+917550255256",
+        "image": [
+          "https://sripadmavatirestaurant.com/images/Logo/logo-transparent.png",
+          "https://sripadmavatirestaurant.com/images/Temple/temple-gopuram.webp"
+        ],
+        "servesCuisine": ["South Indian", "North Indian", "Pure Vegetarian"],
+        "priceRange": "₹₹",
+        "acceptsReservations": true,
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Ground Floor, @SREYA PALACE, 21/16, 4th Street, Gandhinagar",
+          "addressLocality": "Tiruvannamalai",
+          "addressRegion": "Tamil Nadu",
+          "postalCode": "606601",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 12.231158,
+          "longitude": 79.0797367
+        },
+        "hasMenu": "https://sripadmavatirestaurant.com/menu",
+        "hasMap": "https://maps.app.goo.gl/LUMn7Kbg3uw9etDM8",
+        "sameAs": [
+          "https://maps.app.goo.gl/LUMn7Kbg3uw9etDM8"
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "07:30",
+            "closes": "10:30"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "12:00",
+            "closes": "15:00"
+          },
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "18:00",
+            "closes": "22:00"
+          }
+        ]
+      }
+    </script>
 
     <title>Sri Padmavati Restaurant | Tradition on Every Plate</title>
   </head>

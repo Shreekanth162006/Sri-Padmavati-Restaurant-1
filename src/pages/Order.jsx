@@ -17,7 +17,8 @@ import {
   Flame,
   Info,
   Leaf,
-  Box
+  Box,
+  Star
 } from 'lucide-react';
 import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menuData';
 import { useCart } from '../context/CartContext';
@@ -196,23 +197,30 @@ export default function Order() {
               </div>
             </div>
 
-            {/* Horizontal Scrollable Categories Navigation */}
-            <div className="overflow-x-auto no-scrollbar flex items-center gap-2 py-1">
-              {MENU_CATEGORIES.filter((cat) => cat.id !== 'all').map((category) => (
-                <button
-                  key={category.id}
-                  onClick={() =>
-                    setSelectedCategory(selectedCategory === category.id ? 'all' : category.id)
-                  }
-                  className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 active-press ${
-                    selectedCategory === category.id
-                      ? 'bg-[#650709] text-white shadow-xs'
-                      : 'bg-[#ffffff] text-[#6d4b4d] border border-[#650709]/15 hover:bg-[#f7eaea]/50'
-                  }`}
-                >
-                  {category.name}
-                </button>
-              ))}
+            {/* Sticky horizontal category rail — stays put while the dish list scrolls. */}
+            <div className="sticky top-14 lg:top-16 z-20 -mx-3 sm:-mx-6 lg:-mx-8 px-3 sm:px-6 lg:px-8 py-2 bg-white/95 backdrop-blur-md border-b border-[#650709]/10">
+              <div className="overflow-x-auto no-scrollbar flex items-center gap-2">
+                {MENU_CATEGORIES.filter((cat) => cat.id !== 'all').map((category) => (
+                  <button
+                    key={category.id}
+                    onClick={(event) => {
+                      setSelectedCategory(selectedCategory === category.id ? 'all' : category.id);
+                      event.currentTarget.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'nearest',
+                        inline: 'center',
+                      });
+                    }}
+                    className={`whitespace-nowrap px-4 py-2 rounded-full text-xs font-semibold transition-all shrink-0 active-press ${
+                      selectedCategory === category.id
+                        ? 'bg-[#650709] text-white shadow-xs'
+                        : 'bg-[#ffffff] text-[#6d4b4d] border border-[#650709]/15 hover:bg-[#f7eaea]/50'
+                    }`}
+                  >
+                    {category.name}
+                  </button>
+                ))}
+              </div>
             </div>
 
             {/* Dishes Grid */}
@@ -233,7 +241,7 @@ export default function Order() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                 {filteredItems.map((dish) => {
                   const qty = getItemQuantity(dish.id);
 
@@ -246,22 +254,62 @@ export default function Order() {
                       <div className="flex gap-3">
                         {/* Food Thumbnail */}
                         <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden bg-stone-100 shrink-0 border border-spr-sandal/30">
-                          <img
+                          <img decoding="async"
                             src={dish.image}
                             alt={dish.name}
                             className="w-full h-full object-cover"
                             loading="lazy"
                           />
                           {dish.code && (
-                            <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-extrabold bg-stone-900/90 text-spr-beige shadow-xs border border-spr-sandal/40">
+                            <span className="absolute top-1 left-1 px-1 py-0.5 rounded text-[9px] font-mono font-extrabold bg-stone-900/90 text-spr-beige shadow-xs border border-spr-sandal/40">
                               #{dish.code}
                             </span>
                           )}
-                          {dish.isBestseller && (
-                            <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded text-[9px] font-bold bg-[#c69b52] text-white shadow-xs">
+                          {dish.rating > 0 && (
+                            <span className="absolute top-1 right-1 inline-flex items-center gap-0.5 px-1 py-0.5 rounded-md bg-white/95 text-[9px] font-extrabold text-stone-900 shadow-xs">
+                              <Star className="w-2.5 h-2.5 fill-[#c69b52] text-[#c69b52]" />
+                              {dish.rating}
+                            </span>
+                          )}
+                          {dish.isBestseller && qty === 0 && (
+                            <span className="absolute bottom-1 left-1 px-1 py-0.5 rounded text-[8px] font-bold bg-[#c69b52] text-white shadow-xs">
                               Bestseller
                             </span>
                           )}
+
+                          {/* Zomato-style quick add / quantity stepper directly on the image. */}
+                          <div className="absolute bottom-1 right-1" onClick={(e) => e.stopPropagation()}>
+                            {qty > 0 ? (
+                              <div className="flex items-center gap-0.5 rounded-full bg-white/95 p-0.5 shadow-md border border-[#650709]/20">
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(dish.id, qty - 1)}
+                                  aria-label={`Remove one ${dish.name}`}
+                                  className="w-6 h-6 rounded-full bg-[#f7eaea] text-[#650709] flex items-center justify-center hover:bg-[#f0d9d9] transition-colors"
+                                >
+                                  <Minus className="w-3 h-3" />
+                                </button>
+                                <span className="min-w-4 text-center text-[11px] font-extrabold text-[#650709]">{qty}</span>
+                                <button
+                                  type="button"
+                                  onClick={() => updateQuantity(dish.id, qty + 1)}
+                                  aria-label={`Add one ${dish.name}`}
+                                  className="w-6 h-6 rounded-full bg-[#650709] text-white flex items-center justify-center hover:bg-[#3d0406] transition-colors"
+                                >
+                                  <Plus className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => addToCart(dish, 1)}
+                                aria-label={`Add ${dish.name} to order`}
+                                className="w-7 h-7 rounded-full bg-white/95 text-[#650709] border border-[#650709]/20 shadow-md flex items-center justify-center hover:bg-[#f7eaea] active:scale-95 transition-transform"
+                              >
+                                <Plus className="w-4 h-4" strokeWidth={2.5} />
+                              </button>
+                            )}
+                          </div>
                         </div>
 
                         {/* Food Details */}
@@ -276,7 +324,7 @@ export default function Order() {
                           </div>
 
                           <h3 
-                            className="font-royal text-sm sm:text-base font-bold text-[#151815] truncate group-hover:text-[#650709]"
+                            className="font-royal text-sm sm:text-base font-bold text-[#151815] line-clamp-2 group-hover:text-[#650709]"
                           >
                             {dish.name}
                           </h3>
@@ -299,65 +347,29 @@ export default function Order() {
                         </div>
                       </div>
 
-                      {/* Bottom Action Bar */}
-                      <div className="pt-3 mt-3 border-t border-[#650709]/10 flex flex-wrap items-center justify-between gap-2 text-xs">
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setQuickViewItem(dish, 'photo');
-                            }}
-                            className="text-[11px] text-[#5c5f58] hover:text-[#650709] underline font-medium"
-                          >
-                            Details
-                          </button>
-                          <button
-                            type="button"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setQuickViewItem(dish, '3d');
-                            }}
-                            className="inline-flex items-center gap-1 text-[11px] text-[#650709] hover:text-[#3d0406] font-semibold px-2.5 py-1 rounded-full bg-[#ffffff] border border-[#650709]/15"
-                          >
-                            <Box className="w-3 h-3 text-[#8c6323]" />
-                            <span>3D View</span>
-                          </button>
-                        </div>
-
-                        {qty > 0 ? (
-                          <div
-                            onClick={(e) => e.stopPropagation()}
-                            className="flex items-center gap-2 bg-[#f7eaea]/50 rounded-full p-1 border border-[#650709]/15"
-                          >
-                            <button
-                              onClick={() => updateQuantity(dish.id, qty - 1)}
-                              className="w-7 h-7 rounded-full bg-white flex items-center justify-center text-[#151815] shadow-xs"
-                            >
-                              <Minus className="w-3.5 h-3.5" />
-                            </button>
-                            <span className="w-6 text-center text-xs font-extrabold text-[#650709]">
-                              {qty}
-                            </span>
-                            <button
-                              onClick={() => updateQuantity(dish.id, qty + 1)}
-                              className="w-7 h-7 rounded-full bg-[#650709] text-white flex items-center justify-center shadow-xs"
-                            >
-                              <Plus className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ) : (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              addToCart(dish, 1);
-                            }}
-                            className="px-4 py-1.5 rounded-full bg-[#650709] hover:bg-[#3d0406] text-white font-semibold text-xs flex items-center gap-1.5 transition-all active-press shadow-xs"
-                          >
-                            <Plus className="w-3.5 h-3.5" />
-                            <span>Add</span>
-                          </button>
-                        )}
+                      {/* Secondary actions — adding is handled by the quick button on the image. */}
+                      <div className="pt-3 mt-3 border-t border-[#650709]/10 flex flex-wrap items-center gap-3 text-xs">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setQuickViewItem(dish, 'photo');
+                          }}
+                          className="text-[11px] text-[#5c5f58] hover:text-[#650709] underline font-medium"
+                        >
+                          Details
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setQuickViewItem(dish, '3d');
+                          }}
+                          className="inline-flex items-center gap-1 text-[11px] text-[#650709] hover:text-[#3d0406] font-semibold px-2.5 py-1 rounded-full bg-[#ffffff] border border-[#650709]/15"
+                        >
+                          <Box className="w-3 h-3 text-[#8c6323]" />
+                          <span>3D View</span>
+                        </button>
                       </div>
                     </div>
                   );
@@ -368,7 +380,7 @@ export default function Order() {
           </div>
 
           {/* RIGHT COLUMN: Sticky Order Cart & WhatsApp Checkout */}
-          <div className="lg:col-span-5 xl:col-span-4 sticky top-24 space-y-4">
+          <div className="lg:col-span-5 xl:col-span-4 sticky top-28 space-y-4">
             
             {/* Main Cart Card */}
             <div className="bg-white rounded-3xl border-2 border-spr-sandal/40 shadow-royal overflow-hidden">

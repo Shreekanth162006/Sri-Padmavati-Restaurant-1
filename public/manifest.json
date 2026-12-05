@@ -4,8 +4,8 @@
   "description": "Royal Vegetarian Dining Experience in Thiruvannamalai",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F4EBDD",
-  "theme_color": "#405B45",
+  "background_color": "#ffffff",
+  "theme_color": "#650709",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -17,11 +17,6 @@
       "src": "/icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
-    },
-    {
-      "src": "/icon.svg",
-      "type": "image/svg+xml",
-      "sizes": "any maskable"
     }
   ]
 }

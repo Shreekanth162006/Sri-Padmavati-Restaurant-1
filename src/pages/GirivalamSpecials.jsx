@@ -74,8 +74,8 @@ export default function GirivalamSpecials() {
         <div className="space-y-3">
           <div className="relative w-full h-48 sm:h-64 lg:h-72 flex items-center justify-center rounded-2xl overflow-hidden">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(198,155,82,0.24),transparent_68%)]" />
-            <img
-              src="/images/Temple/Golden%20Arunachala%20Temple%20Line%20Art.png"
+            <img decoding="async"
+              src="/images/Temple/Golden%20Arunachala%20Temple%20Line%20Art.webp"
               alt="Golden Arunachala temple line art, Thiruvannamalai"
               className="relative z-10 w-full h-full object-contain drop-shadow-[0_0_16px_rgba(198,155,82,0.35)]"
             />
@@ -101,7 +101,7 @@ export default function GirivalamSpecials() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
           {girivalamItems.map((dish) => (
             <div
               key={dish.id}
@@ -109,7 +109,7 @@ export default function GirivalamSpecials() {
               className="bg-[#ffffff] rounded-3xl border border-[#650709]/12 overflow-hidden shadow-app-card hover:shadow-royal transition-all duration-300 flex flex-col justify-between cursor-pointer group"
             >
               <div className="relative h-52 overflow-hidden bg-[#ffffff]">
-                <img
+                <img loading="lazy" decoding="async"
                   src={dish.image}
                   alt={dish.name}
                   className="w-full h-full object-cover"
@@ -134,12 +134,12 @@ export default function GirivalamSpecials() {
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-[#650709]/10 flex items-center justify-between gap-2">
+                <div className="pt-3 border-t border-[#650709]/10 flex flex-wrap items-center justify-between gap-3">
                   <span className="font-royal text-xl font-bold text-[#151815]">
                     ₹{dish.price}
                   </span>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <button
                       type="button"
                       onClick={(e) => {

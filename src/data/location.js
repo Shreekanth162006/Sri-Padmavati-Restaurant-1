@@ -1,5 +1,8 @@
 // Sri Padmavati Restaurant location
-// Source: https://www.google.com/maps/place/Sri+Padmavati+Restaurant/@12.2311632,79.0771618,17z/data=!3m1!4b1!4m6!3m5!1s0x3bacc100efea1cff:0xbe22968845f52780!8m2!3d12.231158!4d79.0797367!16s%2Fg%2F11_06159nh
+// Share link: https://maps.app.goo.gl/LUMn7Kbg3uw9etDM8
+// Resolves to place 0x3bacc100efea1cff:0xbe22968845f52780 at 12.231158, 79.0797367
+export const GOOGLE_MAPS_URL = 'https://maps.app.goo.gl/LUMn7Kbg3uw9etDM8';
+
 export const RESTAURANT_LOCATION = {
   name: 'Sri Padmavati Restaurant',
   latitude: 12.231158,
@@ -8,14 +11,13 @@ export const RESTAURANT_LOCATION = {
 
 const coordinates = `${RESTAURANT_LOCATION.latitude},${RESTAURANT_LOCATION.longitude}`;
 
-// Opens Google Maps directions from the visitor's location to the restaurant.
-export const MAP_DIRECTIONS_URL =
-  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(coordinates)}&travelmode=driving`;
+// Opens the exact Google Maps location for Sri Padmavati Restaurant.
+export const MAP_DIRECTIONS_URL = GOOGLE_MAPS_URL;
 
-// Shows the exact restaurant pin in the embedded map.
+// Shows the exact Sri Padmavati Restaurant Google Maps place pin & address in the embedded map
+// (maps.app.goo.gl sets X-Frame-Options: SAMEORIGIN so the short link cannot be framed directly).
 export const MAP_EMBED_URL =
-  `https://maps.google.com/maps?q=${encodeURIComponent(coordinates)}&z=17&output=embed`;
+  'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3899.2526386667!2d79.0797367!3d12.231158!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bacc100efea1cff%3A0xbe22968845f52780!2sSri%20Padmavati%20Restaurant!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin';
 
 // Google Maps place page — used for live Google reviews (read & write).
-export const GOOGLE_PLACE_URL =
-  'https://www.google.com/maps/place/Sri+Padmavati+Restaurant/@12.2311632,79.0771618,17z/data=!3m1!4b1!4m6!3m5!1s0x3bacc100efea1cff:0xbe22968845f52780!8m2!3d12.231158!4d79.0797367!16s%2Fg%2F11_06159nh';
+export const GOOGLE_PLACE_URL = GOOGLE_MAPS_URL;

@@ -1696,7 +1696,7 @@ export default function Dish3DViewer({ dish, compact = false }) {
             className="w-44 h-44 rounded-full overflow-hidden shadow-2xl border-4 border-[#ffffff] transition-transform duration-300"
             style={{ transform: `perspective(700px) rotateX(22deg) scale(${zoomDisplay / 100})` }}
           >
-            <img src={dish?.image} alt={dish?.name} className="w-full h-full object-cover" />
+            <img loading="lazy" decoding="async" src={dish?.image} alt={dish?.name} className="w-full h-full object-cover" />
           </div>
         </div>
       ) : (

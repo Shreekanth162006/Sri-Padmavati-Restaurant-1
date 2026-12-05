@@ -55,11 +55,19 @@ export default function Gallery() {
               onClick={() => setActivePhoto(photo)}
               className="group relative bg-white rounded-3xl overflow-hidden border border-stone-200 shadow-app-card hover:shadow-royal cursor-pointer transition-all duration-300"
             >
-              <div className="relative h-64 overflow-hidden bg-stone-100">
-                <img
+              <div
+                className={`relative h-64 overflow-hidden ${
+                  photo.isCutout
+                    ? 'bg-gradient-to-b from-[#fbf8f1] via-[#f4ecda] to-[#eadcc0] px-4 pt-3'
+                    : 'bg-stone-100'
+                }`}
+              >
+                <img decoding="async"
                   src={photo.image}
                   alt={photo.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`w-full h-full group-hover:scale-105 transition-transform duration-500 ${
+                    photo.isCutout ? 'object-contain object-bottom' : 'object-cover'
+                  }`}
                   loading="lazy"
                 />
                 
@@ -103,7 +111,7 @@ export default function Gallery() {
             </button>
 
             <div className="max-h-[75vh] bg-stone-900 flex items-center justify-center overflow-hidden">
-              <img
+              <img loading="lazy" decoding="async"
                 src={activePhoto.image}
                 alt={activePhoto.title}
                 className="w-full h-full max-h-[75vh] object-contain"
